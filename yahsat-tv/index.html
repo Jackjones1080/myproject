@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101827"><meta name="description" content="راهنمای شبکه‌ها و فرکانس‌های ماهواره یاهست در موقعیت 52.5 درجه شرقی">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>یاهست تی‌وی | راهنمای شبکه‌ها</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1220;--panel:#121d30;--line:#26364f;--muted:#9aabc4;--gold:#e7b85c;--green:#57c99a}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -20%,#263d5c 0,transparent 45%),var(--bg);color:#f3f6fb;font-family:Tahoma,Arial,sans-serif;line-height:1.8}
+header{padding:28px 18px 22px;max-width:980px;margin:auto}.brand{display:flex;align-items:center;gap:12px}.logo{width:48px;height:48px;border-radius:15px;background:linear-gradient(145deg,#f3cf7a,#b77b2a);display:grid;place-items:center;color:#182235;font-size:25px;font-weight:bold}
+h1{font-size:23px;margin:0}header p{color:var(--muted);margin:5px 0 0;font-size:13px}
+main{max-width:980px;margin:auto;padding:0 16px 42px}.hero{background:linear-gradient(120deg,#1a2a43,#142033);border:1px solid var(--line);border-radius:20px;padding:18px;margin-bottom:16px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}.stat{background:#0d1728;border:1px solid var(--line);border-radius:13px;padding:10px;text-align:center}.stat b{display:block;color:var(--gold);font-size:21px}.stat small{color:var(--muted)}
+.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin:15px 0}.toolbar input,.toolbar select{min-width:0;flex:1;background:#111d30;border:1px solid var(--line);border-radius:12px;color:#fff;padding:12px;font:inherit}
+.tabs{display:flex;gap:8px;overflow:auto;padding:2px 0 12px}.tab{border:1px solid var(--line);background:#121d30;color:#dce6f4;border-radius:20px;padding:7px 13px;white-space:nowrap;font:inherit}.tab.active{background:var(--gold);color:#172033;border-color:var(--gold)}
+.section-title{display:flex;justify-content:space-between;align-items:center;margin:15px 0 8px}.section-title h2{font-size:16px;margin:0}.section-title span{font-size:12px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}.card{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:13px}.cardtop{display:flex;justify-content:space-between;gap:8px}.card h3{font-size:15px;margin:0}.tag{font-size:10px;color:var(--green);border:1px solid #2e745d;border-radius:20px;padding:1px 7px;white-space:nowrap}.meta{color:var(--muted);font-size:12px;margin-top:7px}.freq{font-size:13px;color:#f4d18c;margin-top:8px}.empty{color:var(--muted);text-align:center;padding:30px}
+.info{margin-top:18px;background:#111d30;border:1px solid var(--line);border-radius:16px;padding:15px;font-size:13px;color:#c5d0df}.info a{color:var(--gold)}.btn{display:inline-block;background:var(--gold);color:#172033;text-decoration:none;padding:9px 13px;border-radius:10px;font-weight:bold;margin:5px 4px 0 0;font-size:12px}
+footer{text-align:center;color:#71829b;font-size:11px;padding:25px 10px}
+@media(min-width:700px){header{padding-top:38px}.hero{padding:23px}}
+</style></head>
+<body>
+<header><div class="brand"><div class="logo">Y</div><div><h1>یاهست تی‌وی</h1><p>راهنمای شبکه‌ها و فرکانس‌های Al Yah 1 · 52.5°E</p></div></div></header>
+<main>
+<section class="hero"><b>ماهواره یاهست | موقعیت ۵۲٫۵ درجه شرقی</b><div style="color:#aebdd1;font-size:13px">جست‌وجوی شبکه‌ها، مشاهده فرکانس و قطبیت و دسترسی سریع به فهرست کامل به‌روز</div>
+<div class="stats"><div class="stat"><b>84</b><small>شبکه ثبت‌شده</small></div><div class="stat"><b>76</b><small>رایگان (FTA)</small></div><div class="stat"><b>52.5°E</b><small>موقعیت مداری</small></div></div></section>
+<div class="toolbar"><input id="q" placeholder="جست‌وجوی نام شبکه یا فرکانس…" aria-label="جست‌وجو"><select id="type" aria-label="نوع شبکه"><option value="all">همه شبکه‌ها</option><option value="fa">فارسی / ایرانی</option><option value="religion">مذهبی</option><option value="music">موسیقی</option><option value="news">خبری</option><option value="other">سایر</option></select></div>
+<div class="tabs"><button class="tab active" data-tab="all">همه</button><button class="tab" data-tab="fa">فارسی</button><button class="tab" data-tab="religion">مذهبی</button><button class="tab" data-tab="music">موسیقی</button><button class="tab" data-tab="news">خبری</button></div>
+<div class="section-title"><h2>شبکه‌های شناخته‌شده یاهست</h2><span id="count"></span></div><div class="grid" id="list"></div>
+<section class="info"><b>توجه درباره پخش زنده</b><br>این برنامه فهرست و راهنمای تنظیم رسیور است، نه گیرنده ماهواره یا سرویس پخش زنده. برای تماشای شبکه‌های ماهواره‌ای به دیش و رسیور DVB-S/S2 نیاز دارید. شبکه‌های رمزگذاری‌شده فقط با دسترسی مجاز قابل دریافت‌اند.
+<div><a class="btn" href="https://en.kingofsat.net/pos-52.5E" target="_blank" rel="noopener">فهرست کامل و آخرین تغییرات (KingOfSat)</a><a class="btn" href="https://www.lyngsat.com/Al-Yah-1.html" target="_blank" rel="noopener">LyngSat</a></div>
+</section>
+</main><footer>Yahsat TV Guide · اطلاعات فرکانس ممکن است تغییر کند · نسخه 1.0</footer>
+<script>
+const channels=[
+{name:"Channel One (Farsi)",fa:"چنل وان فارسی",freq:"12073",pol:"V",sr:"27500",fec:"5/6",cat:"fa",free:true},
+{name:"Ganj e Hozour TV",fa:"گنج حضور",freq:"12073",pol:"V",sr:"27500",fec:"5/6",cat:"fa",free:true},
+{name:"Imam Hussein TV",fa:"امام حسین",freq:"12073",pol:"V",sr:"27500",fec:"5/6",cat:"religion",free:true},
+{name:"Marjaeyat",fa:"مرجعیت",freq:"12073",pol:"V",sr:"27500",fec:"5/6",cat:"religion",free:true},
+{name:"Aryen TV",fa:"آرین",freq:"12073",pol:"V",sr:"27500",fec:"5/6",cat:"fa",free:true},
+{name:"Towheed TV",fa:"توحید",freq:"12073",pol:"V",sr:"27500",fec:"5/6",cat:"religion",free:true},
+{name:"Beitol Abbas",fa:"بیت العباس",freq:"12073",pol:"V",sr:"27500",fec:"5/6",cat:"religion",free:true},
+{name:"MITV (Mohajer International TV)",fa:"مهاجر اینترنشنال",freq:"12073",pol:"V",sr:"27500",fec:"5/6",cat:"fa",free:true},
+{name:"Payam e Afghan",fa:"پیام افغان",freq:"12073",pol:"V",sr:"27500",fec:"5/6",cat:"fa",free:true},
+{name:"City+",fa:"سیتی پلاس",freq:"12073",pol:"V",sr:"27500",fec:"5/6",cat:"other",free:true},
+{name:"JK Music",fa:"جی‌کی موزیک",freq:"12073",pol:"V",sr:"27500",fec:"5/6",cat:"music",free:true},
+{name:"247 Music",fa:"۲۴۷ موزیک",freq:"11976",pol:"H",sr:"29553",fec:"2/3",cat:"music",free:true},
+{name:"Tapesh Music FM",fa:"طپش موزیک",freq:"11976",pol:"H",sr:"29553",fec:"2/3",cat:"music",free:true},
+{name:"Gulf Movies",fa:"گلف موویز",freq:"11976",pol:"H",sr:"29553",fec:"2/3",cat:"other",free:true},
+{name:"Vilayet TV",fa:"ولایت",freq:"11976",pol:"H",sr:"29553",fec:"2/3",cat:"religion",free:true},
+{name:"Alabasiya Alhussainia TV",fa:"العباسیه الحسینیه",freq:"11976",pol:"H",sr:"29553",fec:"2/3",cat:"religion",free:true},
+{name:"Channel 8 Kurdish",fa:"چنل ۸ کردی",freq:"11976",pol:"H",sr:"29553",fec:"2/3",cat:"other",free:true},
+{name:"STR News Pashto",fa:"اس‌تی‌آر نیوز",freq:"11976",pol:"H",sr:"29553",fec:"2/3",cat:"news",free:true},
+{name:"Al Aghile Talebin TV",fa:"العقیله طالبین",freq:"11976",pol:"H",sr:"29553",fec:"2/3",cat:"religion",free:true},
+{name:"Al Amir TV",fa:"الامیر",freq:"11976",pol:"H",sr:"29553",fec:"2/3",cat:"other",free:true},
+{name:"ATV Eritrea",fa:"ای‌تی‌وی اریتره",freq:"11976",pol:"H",sr:"29553",fec:"2/3",cat:"other",free:true},
+{name:"Tigray TV 2",fa:"تیگرای ۲",freq:"11976",pol:"H",sr:"29553",fec:"2/3",cat:"other",free:true},
+{name:"AmharaSat TV",fa:"امهارا ست",freq:"11976",pol:"H",sr:"29553",fec:"2/3",cat:"news",free:true},
+{name:"Dedebit TV",fa:"ددبیت",freq:"11976",pol:"H",sr:"29553",fec:"2/3",cat:"other",free:true},
+{name:"Ayaz TV",fa:"آیاز",freq:"11976",pol:"H",sr:"29553",fec:"2/3",cat:"other",free:true},
+{name:"Axumawian TV",fa:"اکسوماویان",freq:"11976",pol:"H",sr:"29553",fec:"2/3",cat:"other",free:true},
+{name:"ONM",fa:"او اِن اِم",freq:"11976",pol:"H",sr:"29553",fec:"2/3",cat:"other",free:true},
+{name:"Zemede Media",fa:"زمِده مدیا",freq:"11976",pol:"H",sr:"29553",fec:"2/3",cat:"other",free:true},
+{name:"Spogmai Radio",fa:"رادیو سپوږمی",freq:"11976",pol:"H",sr:"29553",fec:"2/3",cat:"news",free:true}
+];
+const labels={fa:"فارسی",religion:"مذهبی",music:"موسیقی",news:"خبری",other:"عمومی"};let tab="all";
+function render(){const q=document.getElementById('q').value.trim().toLowerCase(),type=document.getElementById('type').value;const rows=channels.filter(c=>(tab==='all'||c.cat===tab)&&(type==='all'||c.cat===type)&&(!q||(c.name+' '+c.fa+' '+c.freq).toLowerCase().includes(q)));document.getElementById('count').textContent=rows.length+' شبکه';document.getElementById('list').innerHTML=rows.length?rows.map(c=>'<article class="card"><div class="cardtop"><h3>'+c.fa+'</h3><span class="tag">FTA · رایگان</span></div><div class="meta">'+c.name+' · '+labels[c.cat]+'</div><div class="freq">'+c.freq+' MHz · '+(c.pol==='H'?'افقی H':'عمودی V')+'</div><div class="meta">Symbol Rate: '+c.sr+' · FEC: '+c.fec+' · DVB-S</div></article>').join(''):'<div class="empty">موردی پیدا نشد</div>'}
+document.getElementById('q').addEventListener('input',render);document.getElementById('type').addEventListener('change',render);document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));b.classList.add('active');tab=b.dataset.tab;render()}));render();
+if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js'));
+</script></body></html>
