@@ -16,6 +16,7 @@ import android.os.Handler
 import android.os.Looper
 import android.provider.Settings
 import android.telephony.TelephonyManager
+import android.telephony.SubscriptionManager
 import android.view.Gravity
 import android.view.View
 import android.widget.Button
@@ -173,7 +174,7 @@ class MainActivity : Activity() {
         sms.addView(smsBtn)
         root.addView(sms, margin(0, 0, 0, 12))
 
-        root.addView(label("بررسی خودکار هر ۳۰ ثانیه و هنگام بازگشت به برنامه انجام می‌شود. این برنامه بدون اجازه شما پیامک نمی‌فرستد یا تنظیمات سیم‌کارت را تغییر نمی‌دهد.", 11f, 0xFF667784.toInt()))
+        root.addView(label("شناسایی خودکار هر دو سیم‌کارت و پیشنهاد APN انجام می‌شود. اندروید به برنامه عادی اجازه تغییر مستقیم APN را نمی‌دهد؛ برای اصلاح، تنظیمات APN را باز کنید. بررسی خودکار هر ۳۰ ثانیه انجام می‌شود.", 11f, 0xFF667784.toInt()))
         setContentView(scroll)
     }
 
@@ -231,21 +232,32 @@ class MainActivity : Activity() {
             checkSelfPermission(Manifest.permission.READ_PHONE_STATE) == PackageManager.PERMISSION_GRANTED
         if (phoneGranted) {
             try {
-                val tm = getSystemService(Context.TELEPHONY_SERVICE) as TelephonyManager
-                val sim = tm.simState
-                val simOk = sim == TelephonyManager.SIM_STATE_READY
-                addCheck("سیم‌کارت", serviceName(sim), simOk)
-                val operatorName = tm.simOperatorName.ifBlank { "نام اپراتور در دسترس نیست" }
-                val operatorCode = try { tm.simOperator } catch (_: Exception) { "" }
-                val operator = identifyOperator(operatorName, operatorCode)
-                addCheck("اپراتور شناسایی‌شده", operator.first, null)
-                addCheck("راهنمای APN", operator.second, null)
-                addCheck("نوع شبکه ثبت‌شده", networkName(tm.dataNetworkType), tm.dataNetworkType != TelephonyManager.NETWORK_TYPE_UNKNOWN)
+                val baseTm = getSystemService(Context.TELEPHONY_SERVICE) as TelephonyManager
+                val subscriptions = getSystemService(Context.TELEPHONY_SUBSCRIPTION_SERVICE) as SubscriptionManager
+                val activeSims = subscriptions.activeSubscriptionInfoList.orEmpty()
+                if (activeSims.isEmpty()) {
+                    addCheck("سیم‌کارت", serviceName(baseTm.simState), baseTm.simState == TelephonyManager.SIM_STATE_READY)
+                    addCheck("تشخیص اپراتور", "سیم‌کارت فعال پیدا نشد؛ وضعیت قرارگیری سیم‌کارت را بررسی کنید.", false)
+                } else {
+                    addCheck("تعداد سیم‌کارت فعال", "${activeSims.size} سیم‌کارت شناسایی شد.", true)
+                    activeSims.forEachIndexed { index, info ->
+                        val tm = baseTm.createForSubscriptionId(info.subscriptionId)
+                        val operatorName = tm.simOperatorName.ifBlank { info.carrierName?.toString().orEmpty() }
+                        val operatorCode = try { tm.simOperator } catch (_: Exception) { "" }
+                        val operator = identifyOperator(operatorName, operatorCode)
+                        val slot = if (info.simSlotIndex >= 0) "درگاه ${info.simSlotIndex + 1}" else "سیم‌کارت ${index + 1}"
+                        addCheck("$slot — اپراتور", operator.first, null)
+                        addCheck("$slot — APN پیشنهادی", operator.second, null)
+                        addCheck("$slot — نوع شبکه", networkName(tm.dataNetworkType), tm.dataNetworkType != TelephonyManager.NETWORK_TYPE_UNKNOWN)
+                    }
+                }
+            } catch (_: SecurityException) {
+                addCheck("اطلاعات سیم‌کارت", "مجوز دسترسی به اطلاعات سیم‌کارت لازم است.", null)
             } catch (_: Exception) {
                 addCheck("اطلاعات سیم‌کارت", "اندروید اجازه خواندن بعضی جزئیات را نداد.", null)
             }
         } else {
-            addCheck("مجوز اطلاعات تلفن", "برای بررسی جزئیات سیم‌کارت، مجوز را از پنجره اندروید تأیید کنید.", null)
+            addCheck("مجوز اطلاعات تلفن", "برای شناسایی هر دو سیم‌کارت، مجوز را از پنجره اندروید تأیید کنید.", null)
         }
         addCheck("آزمایش اینترنت", lastProbe, null)
         val issues = mutableListOf<String>()
