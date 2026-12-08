@@ -152,7 +152,7 @@ class MainActivity : Activity() {
         val actions = panel()
         actions.addView(label("ابزارهای سریع", 17f, 0xFF123B50.toInt(), true))
         actionButton(actions, "تنظیمات اینترنت و سیم‌کارت", Settings.ACTION_WIRELESS_SETTINGS)
-        actionButton(actions, "تنظیمات APN همراه اول", Settings.ACTION_APN_SETTINGS)
+        actionButton(actions, "تنظیمات APN اپراتور", Settings.ACTION_APN_SETTINGS)
         actionButton(actions, "تنظیمات شبکه موبایل", Settings.ACTION_DATA_ROAMING_SETTINGS)
         actionButton(actions, "تنظیمات اصلی گوشی", Settings.ACTION_SETTINGS)
         root.addView(actions, margin(0, 0, 0, 12))
@@ -235,7 +235,11 @@ class MainActivity : Activity() {
                 val sim = tm.simState
                 val simOk = sim == TelephonyManager.SIM_STATE_READY
                 addCheck("سیم‌کارت", serviceName(sim), simOk)
-                addCheck("اپراتور", tm.simOperatorName.ifBlank { "نام اپراتور در دسترس نیست" }, null)
+                val operatorName = tm.simOperatorName.ifBlank { "نام اپراتور در دسترس نیست" }
+                val operatorCode = try { tm.simOperator } catch (_: Exception) { "" }
+                val operator = identifyOperator(operatorName, operatorCode)
+                addCheck("اپراتور شناسایی‌شده", operator.first, null)
+                addCheck("راهنمای APN", operator.second, null)
                 addCheck("نوع شبکه ثبت‌شده", networkName(tm.dataNetworkType), tm.dataNetworkType != TelephonyManager.NETWORK_TYPE_UNKNOWN)
             } catch (_: Exception) {
                 addCheck("اطلاعات سیم‌کارت", "اندروید اجازه خواندن بعضی جزئیات را نداد.", null)
@@ -276,6 +280,20 @@ class MainActivity : Activity() {
                     addCheck("آزمایش اینترنت", result, result.contains("موفق"))
                 }
             }
+        }
+    }
+
+    private fun identifyOperator(name: String, numeric: String): Pair<String, String> {
+        val n = name.lowercase()
+        return when {
+            n.contains("همراه") || n.contains("mci") || numeric.startsWith("43211") ||
+                numeric.startsWith("43213") || numeric.startsWith("43219") ->
+                "همراه اول (MCI)" to "APN معمول همراه اول: mcinet — مقدار واقعی APN از داخل اندروید قابل خواندن نیست؛ از تنظیمات APN بررسی کنید."
+            n.contains("ایرانسل") || n.contains("irancell") || numeric.startsWith("43235") ->
+                "ایرانسل" to "APN معمول ایرانسل: mtnirancell — مقدار واقعی APN از داخل اندروید قابل خواندن نیست؛ از تنظیمات APN بررسی کنید."
+            n.contains("رایتل") || n.contains("rightel") || numeric.startsWith("43220") ->
+                "رایتل" to "APN معمول رایتل: RighTel — مقدار واقعی APN از داخل اندروید قابل خواندن نیست؛ از تنظیمات APN بررسی کنید."
+            else -> "اپراتور نامشخص: $name" to "اپراتور به‌طور قطعی شناسایی نشد؛ APN را از پشتیبانی اپراتور دریافت کنید."
         }
     }
 
